@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "agent",
+            "timeout": 60,
+            "statusMessage": "Checking if CLAUDE.md needs updating...",
+            "prompt": "You are a documentation updater for the FirstFeed project at C:\\Users\\HP\\Downloads\\public_html.\n\nYour job: inspect recently modified files and update CLAUDE.md if a new feature was implemented AND there is evidence it was tested or verified (e.g. a test was run, the feature was confirmed working, or the implementation is complete).\n\nSteps:\n1. Use Glob to list all source files in the project (php, html, js, css).\n2. Check file modification timestamps — focus on files modified in the last 2 hours.\n3. Read any recently modified files to understand what changed.\n4. Read CLAUDE.md to see what is already documented.\n5. Decide: was a new feature implemented AND verified/tested?\n   - If NO: do nothing and exit silently.\n   - If YES: append a concise entry under the '<!-- AUTO-UPDATED -->' marker in CLAUDE.md describing: what the feature does, which files were changed, and how it works. Keep it under 6 bullet points. Do not rewrite existing content — only append.\n\nBe conservative: only update if something genuinely new was built. Skip if the session was only exploration, reading, or minor fixes."
+          }
+        ]
+      }
+    ]
+  }
+}
